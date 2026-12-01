@@ -1,0 +1,14 @@
+# 改行コードを LF にそろえる（Windows と Colab / GitHub で差分が出ないようにする）
+* text=auto
+
+*.md     text eol=lf
+*.py     text eol=lf
+*.ipynb  text eol=lf
+*.txt    text eol=lf
+
+# バイナリ
+*.png    binary
+*.jpg    binary
+*.gif    binary
+*.pdf    binary
+*.mp4    binary

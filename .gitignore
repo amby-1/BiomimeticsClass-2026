@@ -1,0 +1,25 @@
+# 方針：Git に置く（公開する）のは README.md と 公開用/ だけ。
+# まず全部を除外し、置くものだけを例外として戻す。
+# ルートに新しいフォルダやファイルを作っても、ここに書かない限り Git には入らない。
+# 講義資料/（設計書、下書き）、参考資料/、シラバス/、スライド/、注意事項.txt は入らない。
+
+# --- 1. ルート直下はすべて除外 ---
+/*
+
+# --- 2. 例外：Git に置くもの ---
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/公開用/
+
+# --- 3. 自動生成されるファイル ---
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Office の編集中ファイル
+~$*
+# Windows / macOS
+Thumbs.db
+desktop.ini
+.DS_Store
