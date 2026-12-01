@@ -355,11 +355,13 @@ $$
 
 ### 例：減衰バネ振動系
 
-$x_1 = q$、$x_2 = \dot q$ と置く。$\dot x_1 = \dot q = x_2$、$\dot x_2 = \ddot q = -(k/m)q - (c/m)\dot q$ だから、
+$x_1 = q$、 $x_2 = \dot q$ と置く。 $\dot x_1 = \dot q = x_2$、 $\dot x_2 = \ddot q = -(k/m)q - (c/m)\dot q$ だから、
 
 $$
-\frac{d}{dt}\begin{pmatrix} x_1 \\ x_2 \end{pmatrix}
-= \begin{pmatrix} x_2 \\ -\dfrac{k}{m}x_1 - \dfrac{c}{m}x_2 \end{pmatrix}
+\frac{d}{dt}\begin{pmatrix} x_1 \\
+x_2 \end{pmatrix}
+= \begin{pmatrix} x_2 \\
+-\dfrac{k}{m}x_1 - \dfrac{c}{m}x_2 \end{pmatrix}
 $$
 
 2階の方程式1本が、1階の方程式2本になった。
@@ -382,7 +384,7 @@ $$
 ![ローレンツ系](figures/fig01-02_lorenz.png)
 
 - (a) 軌道は有界な領域にとどまるが、平衡点にも周期軌道にも落ち着かない。
-- (b)(c) 初期値を $10^{-8}$ だけずらした2本の解は、距離が指数関数的に広がり、$t \approx 30$ でまったく別の運動になる（**初期値鋭敏性**）。
+- (b)(c) 初期値を $10^{-8}$ だけずらした2本の解は、距離が指数関数的に広がり、 $t \approx 30$ でまったく別の運動になる（**初期値鋭敏性**）。
 - 軌道が交わらないという制約のため、連続時間の自律系では、状態量が3個以上ないとカオスは起きない。
 
 第9・10回で、受動歩行に現れるカオスを扱う。
@@ -399,7 +401,7 @@ $$
 f(x^\ast) = 0
 $$
 
-を満たす点 $x^\ast$ を**平衡点**と呼ぶ（固定点、不動点とも呼ぶ）。$x(0) = x^\ast$ から出発した解は、ずっと $x^\ast$ にとどまる。これが最も単純な**定常状態**である。
+を満たす点 $x^\ast$ を**平衡点**と呼ぶ（固定点、不動点とも呼ぶ）。 $x(0) = x^\ast$ から出発した解は、ずっと $x^\ast$ にとどまる。これが最も単純な**定常状態**である。
 
 ### 例：減衰バネ振動系
 
@@ -423,7 +425,7 @@ $$
 
 ### 考え方
 
-平衡点から少しだけずれた状態は、その後どうなるか。ずれを $\delta x = x - x^\ast$ と置く。$x^\ast$ は定数だから、
+平衡点から少しだけずれた状態は、その後どうなるか。ずれを $\delta x = x - x^\ast$ と置く。 $x^\ast$ は定数だから、
 
 $$
 \frac{d}{dt}\delta x = \dot x = f(x^\ast + \delta x)
@@ -432,13 +434,13 @@ $$
 右辺を $x^\ast$ のまわりでテイラー展開する。第 $i$ 成分は
 
 $$
-f_i(x^\ast + \delta x) = \underbrace{f_i(x^\ast)}_{=\,0} + \sum_{j=1}^{n} \frac{\partial f_i}{\partial x_j}(x^\ast)\,\delta x_j + O\left(\lVert \delta x \rVert^2\right)
+f_i(x^\ast + \delta x) = \underbrace{f_i(x^\ast)}_{= 0} + \sum_{j=1}^{n} \frac{\partial f_i}{\partial x_j}(x^\ast)\delta x_j + O\left(\lVert \delta x \rVert^2\right)
 $$
 
 最後の項は、ずれの2次以上の項である。ずれが十分小さいとしてこれを捨てると、**線形の**微分方程式が得られる。
 
 $$
-\frac{d}{dt}\delta x = A\,\delta x, \qquad
+\frac{d}{dt}\delta x = A\delta x, \qquad
 A = \frac{\partial f}{\partial x}(x^\ast) =
 \begin{pmatrix}
 \dfrac{\partial f_1}{\partial x_1} & \cdots & \dfrac{\partial f_1}{\partial x_n} \\
@@ -447,47 +449,52 @@ A = \frac{\partial f}{\partial x}(x^\ast) =
 \end{pmatrix}_{x = x^\ast}
 $$
 
-$A$ を**ヤコビ行列**と呼ぶ。$i$ 行 $j$ 列の成分は $\partial f_i / \partial x_j$ で、平衡点での値を入れる。
+$A$ を**ヤコビ行列**と呼ぶ。 $i$ 行 $j$ 列の成分は $\partial f_i / \partial x_j$ で、平衡点での値を入れる。
 
 ### 例1：減衰バネ振動系
 
-$f_1 = x_2$、$f_2 = -(k/m)x_1 - (c/m)x_2$ だから、
+$f_1 = x_2$、 $f_2 = -(k/m)x_1 - (c/m)x_2$ だから、
 
 $$
-A = \begin{pmatrix} 0 & 1 \\ -k/m & -c/m \end{pmatrix}
+A = \begin{pmatrix} 0 & 1 \\
+-k/m & -c/m \end{pmatrix}
 $$
 
-もともと線形の系なので、線形化しても同じ式になる（$\dot x = Ax$）。
+もともと線形の系なので、線形化しても同じ式になる（ $\dot x = Ax$）。
 
 ### 例2：減衰のある振り子（非線形の例）
 
-長さ $l$ の振り子の、鉛直下向きからの角度を $\theta$ とする。$\gamma > 0$ は減衰の係数である。
+長さ $l$ の振り子の、鉛直下向きからの角度を $\theta$ とする。 $\gamma > 0$ は減衰の係数である。
 
 $$
 \ddot\theta + \gamma\dot\theta + \frac{g}{l}\sin\theta = 0
 $$
 
-$x_1 = \theta$、$x_2 = \dot\theta$ と置くと、
+$x_1 = \theta$、 $x_2 = \dot\theta$ と置くと、
 
 $$
-f(x) = \begin{pmatrix} x_2 \\ -\dfrac{g}{l}\sin x_1 - \gamma x_2 \end{pmatrix}
+f(x) = \begin{pmatrix} x_2 \\
+-\dfrac{g}{l}\sin x_1 - \gamma x_2 \end{pmatrix}
 $$
 
-平衡点は $x_2 = 0$ かつ $\sin x_1 = 0$ から、$(0, 0)$（真下）と $(\pi, 0)$（真上）の2つ。ヤコビ行列は
+平衡点は $x_2 = 0$ かつ $\sin x_1 = 0$ から、 $(0, 0)$（真下）と $(\pi, 0)$（真上）の2つ。ヤコビ行列は
 
 $$
-\frac{\partial f}{\partial x} = \begin{pmatrix} 0 & 1 \\ -\dfrac{g}{l}\cos x_1 & -\gamma \end{pmatrix}
+\frac{\partial f}{\partial x} = \begin{pmatrix} 0 & 1 \\
+-\dfrac{g}{l}\cos x_1 & -\gamma \end{pmatrix}
 $$
 
 である。真下の平衡点での値を $A_{\mathrm{down}}$、真上の平衡点での値を $A_{\mathrm{up}}$ と書くと、
 
 $$
-A_{\mathrm{down}} = \begin{pmatrix} 0 & 1 \\ -g/l & -\gamma \end{pmatrix}, \qquad
-A_{\mathrm{up}} = \begin{pmatrix} 0 & 1 \\ +g/l & -\gamma \end{pmatrix}
+A_{\mathrm{down}} = \begin{pmatrix} 0 & 1 \\
+-g/l & -\gamma \end{pmatrix}, \qquad
+A_{\mathrm{up}} = \begin{pmatrix} 0 & 1 \\
++g/l & -\gamma \end{pmatrix}
 $$
 
 - 同じ系でも、平衡点ごとに $A$ は違う。
-- $A_{\mathrm{down}}$ は、減衰バネ振動系の $A$ で $k/m \to g/l$、$c/m \to \gamma$ と置き換えたものと同じである。安定な平衡点の近くでは、1自由度の機械系はどれも減衰バネ振動系に見える。⑤でこの系を詳しく調べるのはそのためである。
+- $A_{\mathrm{down}}$ は、減衰バネ振動系の $A$ で $k/m \to g/l$、 $c/m \to \gamma$ と置き換えたものと同じである。安定な平衡点の近くでは、1自由度の機械系はどれも減衰バネ振動系に見える。⑤でこの系を詳しく調べるのはそのためである。
 
 ---
 
@@ -497,33 +504,33 @@ $$
 
 平衡点 $x^\ast$ が
 
-- **安定**：$x^\ast$ の十分近くから出発した解が、ずっと $x^\ast$ の近くにとどまる。
+- **安定**： $x^\ast$ の十分近くから出発した解が、ずっと $x^\ast$ の近くにとどまる。
 - **漸近安定**：安定で、さらに $t \to \infty$ で $x^\ast$ に収束する。
 - **不安定**：安定でない。どれだけ近くから出発しても、離れていく解がある。
 
 ### 線形の方程式の解
 
-$\dfrac{d}{dt}\delta x = A\,\delta x$ に、$\delta x(t) = e^{\lambda t}v$（$v$ は定数ベクトル）の形の解を仮定して代入する。
+$\dfrac{d}{dt}\delta x = A\delta x$ に、 $\delta x(t) = e^{\lambda t}v$（ $v$ は定数ベクトル）の形の解を仮定して代入する。
 
 $$
 \lambda e^{\lambda t}v = A e^{\lambda t}v \quad\Longrightarrow\quad Av = \lambda v
 $$
 
-つまり、$\lambda$ は $A$ の**固有値**、$v$ は**固有ベクトル**である。固有値は特性方程式
+つまり、 $\lambda$ は $A$ の**固有値**、 $v$ は**固有ベクトル**である。固有値は特性方程式
 
 $$
 \det(\lambda I - A) = 0
 $$
 
-の根として求まる。$A$ が $n$ 本の1次独立な固有ベクトル $v_1, \dots, v_n$ を持つとき、一般解は
+の根として求まる。 $A$ が $n$ 本の1次独立な固有ベクトル $v_1, \dots, v_n$ を持つとき、一般解は
 
 $$
-\delta x(t) = \sum_{i=1}^{n} c_i\, e^{\lambda_i t}\, v_i
+\delta x(t) = \sum_{i=1}^{n} c_i e^{\lambda_i t} v_i
 $$
 
 で、係数 $c_i$ は初期値 $\delta x(0) = \sum_i c_i v_i$ から決まる。
 
-固有値を $\lambda_i = \sigma_i + i\omega_i$ と書くと、$e^{\lambda_i t} = e^{\sigma_i t}(\cos\omega_i t + i\sin\omega_i t)$ だから、各項の大きさは $e^{\sigma_i t}$ である。**大きくなるか小さくなるかは、固有値の実部の符号だけで決まる。**
+固有値を $\lambda_i = \sigma_i + i\omega_i$ と書くと、 $e^{\lambda_i t} = e^{\sigma_i t}(\cos\omega_i t + i\sin\omega_i t)$ だから、各項の大きさは $e^{\sigma_i t}$ である。**大きくなるか小さくなるかは、固有値の実部の符号だけで決まる。**
 
 （固有ベクトルが $n$ 本そろわない場合は $t^k e^{\lambda_i t}$ の形の項が加わるが、以下の結論は変わらない。）
 
@@ -531,13 +538,13 @@ $$
 
 > 平衡点 $x^\ast$ でのヤコビ行列 $A$ の固有値を $\lambda_1, \dots, \lambda_n$ とする。
 >
-> 1. すべての固有値で $\mathrm{Re}\,\lambda_i < 0$ ならば、$x^\ast$ は漸近安定。
-> 2. $\mathrm{Re}\,\lambda_i > 0$ の固有値が1つでもあれば、$x^\ast$ は不安定。
+> 1. すべての固有値で $\operatorname{Re}\lambda_i < 0$ ならば、 $x^\ast$ は漸近安定。
+> 2. $\operatorname{Re}\lambda_i > 0$ の固有値が1つでもあれば、 $x^\ast$ は不安定。
 > 3. 実部が正の固有値がなく、実部が 0 の固有値があるときは、線形化だけでは判定できない。
 
-1と2は、線形化で捨てた2次以上の項があっても、もとの非線形の系について成り立つ。3の例：$\dot x = -x^3$ と $\dot x = +x^3$ は、どちらも $x^\ast = 0$ で $A = 0$（固有値 0）だが、前者は漸近安定、後者は不安定である。
+1と2は、線形化で捨てた2次以上の項があっても、もとの非線形の系について成り立つ。3の例： $\dot x = -x^3$ と $\dot x = +x^3$ は、どちらも $x^\ast = 0$ で $A = 0$（固有値 0）だが、前者は漸近安定、後者は不安定である。
 
-**例：振り子の真上の平衡点**　$A_{\mathrm{up}}$ の特性方程式は $\lambda^2 + \gamma\lambda - g/l = 0$ で、
+**例：振り子の真上の平衡点**　 $A_{\mathrm{up}}$ の特性方程式は $\lambda^2 + \gamma\lambda - g/l = 0$ で、
 
 $$
 \lambda = \frac{-\gamma \pm \sqrt{\gamma^2 + 4g/l}}{2}
@@ -547,10 +554,10 @@ $$
 
 ### 制御工学の「極」との対応
 
-入力 $u$ と出力 $y$ を持つ線形システム $\dot x = Ax + Bu$、$y = Cx$ の伝達関数は
+入力 $u$ と出力 $y$ を持つ線形システム $\dot x = Ax + Bu$、 $y = Cx$ の伝達関数は
 
 $$
-G(s) = C(sI - A)^{-1}B = \frac{C\,\mathrm{adj}(sI - A)\,B}{\det(sI - A)}
+G(s) = C(sI - A)^{-1}B = \frac{C\operatorname{adj}(sI - A) B}{\det(sI - A)}
 $$
 
 である。分母は $A$ の特性多項式そのものだから、**伝達関数の極は $A$ の固有値である**（分子と打ち消し合うものを除く）。
@@ -570,7 +577,7 @@ $$
 $A$ が実行列なら、複素数の固有値は共役の組 $\sigma \pm i\omega$ で現れ、対応する解は
 
 $$
-e^{\sigma t}\,(a\cos\omega t + b\sin\omega t)
+e^{\sigma t}(a\cos\omega t + b\sin\omega t)
 $$
 
 の形になる。振動の周期は $2\pi/\omega$、振幅は1周期ごとに $e^{2\pi\sigma/\omega}$ 倍になる。
@@ -588,8 +595,8 @@ $$
 
 2行2列の行列では、特性方程式は $\lambda^2 - (\mathrm{tr}A)\lambda + \det A = 0$ である。固有値を求めなくても、次のように判定できる。
 
-- 漸近安定になる条件：$\mathrm{tr}A < 0$ かつ $\det A > 0$
-- 振動する条件：$(\mathrm{tr}A)^2 < 4\det A$
+- 漸近安定になる条件： $\mathrm{tr}A < 0$ かつ $\det A > 0$
+- 振動する条件： $(\mathrm{tr}A)^2 < 4\det A$
 
 ---
 
@@ -600,17 +607,20 @@ $$
 **手順1　状態方程式**（①）
 
 $$
-\dot x = Ax, \qquad A = \begin{pmatrix} 0 & 1 \\ -k/m & -c/m \end{pmatrix}, \qquad x = \begin{pmatrix} q \\ \dot q \end{pmatrix}
+\dot x = Ax, \qquad A = \begin{pmatrix} 0 & 1 \\
+-k/m & -c/m \end{pmatrix}, \qquad x = \begin{pmatrix} q \\
+\dot q \end{pmatrix}
 $$
 
-**手順2　平衡点**（②）　$\det A = k/m \neq 0$ なので、$Ax^\ast = 0$ の解は $x^\ast = (0, 0)$ だけである。
+**手順2　平衡点**（②）　 $\det A = k/m \neq 0$ なので、 $Ax^\ast = 0$ の解は $x^\ast = (0, 0)$ だけである。
 
 **手順3　線形化**（③）　ヤコビ行列は $A$ そのもの。
 
 **手順4　固有値**（④）
 
 $$
-\det(\lambda I - A) = \det\begin{pmatrix} \lambda & -1 \\ k/m & \lambda + c/m \end{pmatrix}
+\det(\lambda I - A) = \det\begin{pmatrix} \lambda & -1 \\
+k/m & \lambda + c/m \end{pmatrix}
 = \lambda^2 + \frac{c}{m}\lambda + \frac{k}{m} = 0
 $$
 
@@ -624,35 +634,35 @@ $$
 \lambda = \omega_n\left(-\zeta \pm \sqrt{\zeta^2 - 1}\right)
 $$
 
-**手順5　判定**　$\mathrm{tr}A = -c/m$、$\det A = k/m > 0$ だから、**平衡点が漸近安定になる条件は $c > 0$** である。振動するかどうかは、ルートの中の符号（$c$ と $2\sqrt{mk}$ の大小）で決まる。
+**手順5　判定**　 $\mathrm{tr}A = -c/m$、 $\det A = k/m > 0$ だから、**平衡点が漸近安定になる条件は $c > 0$** である。振動するかどうかは、ルートの中の符号（ $c$ と $2\sqrt{mk}$ の大小）で決まる。
 
 | 条件 | 固有値 | 応答 | $m = k = 1$ での数値例 |
 |---|---|---|---|
-| $c > 2\sqrt{mk}$（過減衰） | 負の実数が2つ | 振動せずに減衰 | $c = 4$：$-3.732,\ -0.268$ |
-| $c = 2\sqrt{mk}$（臨界減衰） | 負の実数の重根 $-\omega_n$ | 振動せずに減衰。最も速く収束 | $c = 2$：$-1,\ -1$ |
-| $0 < c < 2\sqrt{mk}$（不足減衰） | 複素数、実部が負 | 振動しながら減衰 | $c = 0.5$：$-0.25 \pm 0.968i$ |
+| $c > 2\sqrt{mk}$（過減衰） | 負の実数が2つ | 振動せずに減衰 | $c = 4$： $-3.732,\ -0.268$ |
+| $c = 2\sqrt{mk}$（臨界減衰） | 負の実数の重根 $-\omega_n$ | 振動せずに減衰。最も速く収束 | $c = 2$： $-1,\ -1$ |
+| $0 < c < 2\sqrt{mk}$（不足減衰） | 複素数、実部が負 | 振動しながら減衰 | $c = 0.5$： $-0.25 \pm 0.968i$ |
 | $c = 0$ | 純虚数 $\pm i\omega_n$ | 減衰しない振動 | $\pm i$ |
-| $c < 0$（負の減衰） | 実部が正 | 発散 | $c = -0.2$：$0.1 \pm 0.995i$ |
+| $c < 0$（負の減衰） | 実部が正 | 発散 | $c = -0.2$： $0.1 \pm 0.995i$ |
 
 ![減衰バネ振動系の固有値、時間応答、位相平面](figures/fig01-02_msd_response.png)
 
-不足減衰のときの解は、$\omega_d = \omega_n\sqrt{1 - \zeta^2}$ として
+不足減衰のときの解は、 $\omega_d = \omega_n\sqrt{1 - \zeta^2}$ として
 
 $$
 q(t) = e^{-\zeta\omega_n t}\left( q_0\cos\omega_d t + \frac{\dot q_0 + \zeta\omega_n q_0}{\omega_d}\sin\omega_d t \right)
 $$
 
-である。指数の $-\zeta\omega_n$ が固有値の実部、$\omega_d$ が虚部になっている。
+である。指数の $-\zeta\omega_n$ が固有値の実部、 $\omega_d$ が虚部になっている。
 
 **エネルギーによる確認**　力学的エネルギー $E = \tfrac{1}{2}m\dot q^2 + \tfrac{1}{2}kq^2$ を時間で微分し、運動方程式を使うと、
 
 $$
-\dot E = \dot q\,(m\ddot q + kq) = -c\,\dot q^2
+\dot E = \dot q(m\ddot q + kq) = -c\dot q^2
 $$
 
-$c > 0$ ならエネルギーは減り続け、$c = 0$ なら一定、$c < 0$ なら増え続ける。固有値による判定と一致する。
+$c > 0$ ならエネルギーは減り続け、 $c = 0$ なら一定、 $c < 0$ なら増え続ける。固有値による判定と一致する。
 
-**身体性との関係**　$k$ と $c$ は身体の物理的な性質（バネの硬さ、粘性）である。この系には制御器もセンサもないが、平衡点は漸近安定で、収束の速さと振動の周期は $m$、$c$、$k$ だけで決まる。安定性という機能を、身体が担っている。
+**身体性との関係**　 $k$ と $c$ は身体の物理的な性質（バネの硬さ、粘性）である。この系には制御器もセンサもないが、平衡点は漸近安定で、収束の速さと振動の周期は $m$、 $c$、 $k$ だけで決まる。安定性という機能を、身体が担っている。
 
 ---
 
@@ -665,7 +675,7 @@ $c > 0$ ならエネルギーは減り続け、$c = 0$ なら一定、$c < 0$ �
 解をテイラー展開する。
 
 $$
-x(t + h) = x(t) + h\,\dot x(t) + \frac{h^2}{2}\ddot x(t) + \cdots = x(t) + h f(x(t)) + O(h^2)
+x(t + h) = x(t) + h\dot x(t) + \frac{h^2}{2}\ddot x(t) + \cdots = x(t) + h f(x(t)) + O(h^2)
 $$
 
 $h^2$ 以上の項を捨てると、
@@ -694,7 +704,7 @@ $$
 
 ### 精度の比較
 
-減衰バネ振動系（$m = k = 1$、$c = 0.5$、初期値 $(1, 0)$）で、$t = 10$ での厳密解との差を測った結果。
+減衰バネ振動系（ $m = k = 1$、 $c = 0.5$、初期値 $(1, 0)$）で、 $t = 10$ での厳密解との差を測った結果。
 
 | 刻み幅 $h$ | オイラー法 | RK4 |
 |---|---|---|
@@ -711,7 +721,7 @@ $$
 \lvert 1 + h\lambda \rvert \le 1
 $$
 
-である。減衰のないバネ（$c = 0$）では $\lambda = \pm i\omega_n$ だから、
+である。減衰のないバネ（ $c = 0$）では $\lambda = \pm i\omega_n$ だから、
 
 $$
 \lvert 1 \pm i h\omega_n \rvert = \sqrt{1 + (h\omega_n)^2} > 1
@@ -721,9 +731,9 @@ $$
 
 ![オイラー法と RK4 の比較](figures/fig01-02_euler_vs_rk4.png)
 
-$h = 0.05$、$t = 40$（800ステップ）で、オイラー法のエネルギーは $(1 + 0.05^2)^{800} \approx 7.37$ 倍になる。同じ条件で、RK4 のエネルギーの変化は $-1.7 \times 10^{-7}$（相対値）である。
+$h = 0.05$、 $t = 40$（800ステップ）で、オイラー法のエネルギーは $(1 + 0.05^2)^{800} \approx 7.37$ 倍になる。同じ条件で、RK4 のエネルギーの変化は $-1.7 \times 10^{-7}$（相対値）である。
 
-減衰がある場合でも、刻み幅が大きいとオイラー法は発散する。不足減衰のとき、発散しない条件は $h < 2\zeta/\omega_n$（$m = k = 1$、$c = 0.5$ なら $h < 0.5$）である。**数値解が発散したとき、それが系の性質なのか、解法のせいなのかを区別しなければならない。**
+減衰がある場合でも、刻み幅が大きいとオイラー法は発散する。不足減衰のとき、発散しない条件は $h < 2\zeta/\omega_n$（ $m = k = 1$、 $c = 0.5$ なら $h < 0.5$）である。**数値解が発散したとき、それが系の性質なのか、解法のせいなのかを区別しなければならない。**
 
 ### 実用上の指針
 
@@ -736,9 +746,9 @@ $h = 0.05$、$t = 40$（800ステップ）で、オイラー法のエネルギ�
 
 ## ⑦ 演習：Colab による減衰バネ振動系のシミュレーション
 
-ノートブック：[ex01_mass_spring_damper.ipynb](ex01_mass_spring_damper.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amby-1/BiomimeticsClass-2026/blob/main/%E5%85%AC%E9%96%8B%E7%94%A8/ex01_mass_spring_damper.ipynb)
 
-Colab で開き、「ファイル」→「ドライブにコピーを保存」で自分用のコピーを作ってから実行する。
+上のボタンを押すと、ノートブック [ex01_mass_spring_damper.ipynb](ex01_mass_spring_damper.ipynb) が Colab で開く。「ファイル」→「ドライブにコピーを保存」で自分用のコピーを作ってから実行する。
 
 | 問 | 内容 | 対応 |
 |---|---|---|
@@ -750,10 +760,10 @@ Colab で開き、「ファイル」→「ドライブにコピーを保存」�
 <details>
 <summary>結果の目安</summary>
 
-- **問1**　$c > 0$ で平衡点に収束し、$c < 0$ で発散する。$0 < c < 2$ と $c < 0$ では固有値が虚部を持ち、振動する。$c = 0$ では位相平面の軌道が閉曲線（円）になる。
-- **問2**　$c = 0.5$：周期 6.489、比 0.197。$c = 0.2$：周期 6.315、比 0.532。$c = 1.0$：周期 7.255、比 0.027。$c$ を大きくすると、減衰が速くなり、周期は長くなる。
-- **問3**　$h = 0.05$ で、オイラー法の $E(T)/E(0)$ は 7.37。$h = 0.025$ にすると 2.72。$(1 + h^2\omega_n^2)^{T/h} \approx e^{h\omega_n^2 T}$ だから、$h$ を半分にすると指数が半分になるだけで、1 にはならない。
-- **問4**　傾きはオイラー法が約 1、RK4 が約 4。誤差を $10^{-6}$ にするには、オイラー法は約 $5 \times 10^6$ ステップ、RK4 は約 90 ステップ（$f$ の計算は約 360 回）が必要で、計算量は約1万倍違う。
+- **問1**　 $c > 0$ で平衡点に収束し、 $c < 0$ で発散する。 $0 < c < 2$ と $c < 0$ では固有値が虚部を持ち、振動する。 $c = 0$ では位相平面の軌道が閉曲線（円）になる。
+- **問2**　 $c = 0.5$：周期 6.489、比 0.197。 $c = 0.2$：周期 6.315、比 0.532。 $c = 1.0$：周期 7.255、比 0.027。 $c$ を大きくすると、減衰が速くなり、周期は長くなる。
+- **問3**　 $h = 0.05$ で、オイラー法の $E(T)/E(0)$ は 7.37。 $h = 0.025$ にすると 2.72。 $(1 + h^2\omega_n^2)^{T/h} \approx e^{h\omega_n^2 T}$ だから、 $h$ を半分にすると指数が半分になるだけで、1 にはならない。
+- **問4**　傾きはオイラー法が約 1、RK4 が約 4。誤差を $10^{-6}$ にするには、オイラー法は約 $5 \times 10^6$ ステップ、RK4 は約 90 ステップ（ $f$ の計算は約 360 回）が必要で、計算量は約1万倍違う。
 
 </details>
 
