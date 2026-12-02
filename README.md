@@ -11,8 +11,8 @@ Advanced Topics in Biomimetics（2026年度）．担当：安部 祐一（メカ
 | 回 | 日付 | 内容 | 講義資料 | 演習（Colab） |
 |---|---|---|---|---|
 | 1・2 | 12月7日（月） | イントロダクション：身体性知能とは何か | [lecture01-02.md](公開用/lecture01-02.md) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amby-1/BiomimeticsClass-2026/blob/main/%E5%85%AC%E9%96%8B%E7%94%A8/ex00_mass_spring_damper.ipynb) |
-| 3・4 | 12月14日（月） | 身体構造による運動の受動安定化（SLIP モデル導入） | 準備中 | 準備中 |
-| 5・6 | 12月21日（月） | 身体構造による運動の受動安定化（SLIP モデル解析） | 準備中 | 準備中 |
+| 3・4 | 12月14日（月） | 身体構造による運動の受動安定化（SLIP モデル導入） | [lecture03-06.md](公開用/lecture03-06.md)（1章，2章） | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/amby-1/BiomimeticsClass-2026/blob/main/%E5%85%AC%E9%96%8B%E7%94%A8/ex01_slip.ipynb)<br>演習1 第1部 |
+| 5・6 | 12月21日（月） | 身体構造による運動の受動安定化（SLIP モデル解析） | [lecture03-06.md](公開用/lecture03-06.md)（3章，4章） | 同じノートブックの第2部 |
 | 7・8 | 1月14日（木） | 身体構造による運動の受動安定化（受動歩行モデル導入） | 準備中 | 準備中 |
 | 9・10 | 1月18日（月） | 身体構造による運動の受動安定化（受動歩行モデル解析） | 準備中 | 準備中 |
 | 11・12 | 1月25日（月） | 神経系と身体の協調による運動知能（神経振動子） | 準備中 | 準備中 |
