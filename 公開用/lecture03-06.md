@@ -17,18 +17,10 @@
 
 まず，走っている身体を横から見る．
 
-<table>
-<tr>
-<td width="30%"><a href="https://www.youtube.com/watch?v=Jd8Jijb7jZY"><img src="https://img.youtube.com/vi/Jd8Jijb7jZY/mqdefault.jpg" width="200" alt="ヒトの走行（横から，スロー）"></a></td>
-<td width="30%"><a href="https://www.youtube.com/watch?v=Dj9y8K_l6SI"><img src="https://img.youtube.com/vi/Dj9y8K_l6SI/mqdefault.jpg" width="200" alt="イヌの歩容"></a></td>
-<td width="30%"><a href="https://www.youtube.com/watch?v=BUmOKfllAEo"><img src="https://img.youtube.com/vi/BUmOKfllAEo/mqdefault.jpg" width="200" alt="Robert Full の講演"></a></td>
-</tr>
-<tr>
-<td><b>ヒトの走行</b><br>トレッドミルでの走行を横から撮ったスロー映像．足がついている間の，腰の高さの変化を見る</td>
-<td><b>イヌの歩容</b><br>ウォーク，トロット，ギャロップを横から撮った映像．トロットでは，対角の2脚が同時に地面につく</td>
-<td><b>Robert Full の講演</b>（TED）<br>2脚，4脚，6脚，8脚の動物が，どれも弾むように走り，バネと質点（ポゴスティック）で表せることを説明している</td>
-</tr>
-</table>
+|                                                                                                                        |                                                                                                               |                                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [![ヒトの走行（横から，スロー）](https://img.youtube.com/vi/Jd8Jijb7jZY/mqdefault.jpg)](https://www.youtube.com/watch?v=Jd8Jijb7jZY) | [![イヌの歩容](https://img.youtube.com/vi/Dj9y8K_l6SI/mqdefault.jpg)](https://www.youtube.com/watch?v=Dj9y8K_l6SI) | [![Robert Full の講演](https://img.youtube.com/vi/BUmOKfllAEo/mqdefault.jpg)](https://www.youtube.com/watch?v=BUmOKfllAEo) |
+| **ヒトの走行** トレッドミルでの走行を横から撮ったスロー映像．足がついている間の，腰の高さの変化を見る                                                                  | **イヌの歩容** ウォーク，トロット，ギャロップを横から撮った映像．トロットでは，対角の2脚が同時に地面につく                                                      | **Robert Full の講演**（TED） 2脚，4脚，6脚，8脚の動物が，どれも弾むように走り，バネと質点（ポゴスティック）で表せることを説明している                                         |
 
 走っている動物の身体は，ボールのように弾む．測定からわかっている共通点は，次の3つである．
 
@@ -40,12 +32,11 @@
 
 **② 床反力の鉛直成分は，Stance 相の中央で最大になる山形である．**
 
-![ヒトの床反力と SLIP モデルの床反力](figures/fig03-06_grf.png)
+![ヒトの床反力](figures/fig03-06_grf_human.png)
 
-- 黒線と灰色の帯：ヒト28名がトレッドミルを 4.5 m/s で走ったときの，右脚の床反力（Fukuchi et al. 2017 の公開データ，CC BY 4.0，から作図）．被験者ごとの平均曲線を体重で割り，Stance 相を 0〜100% に揃えて，28名の平均と標準偏差を求めた．
+- ヒト28名がトレッドミルを 4.5 m/s で走ったときの，右脚の床反力（Fukuchi et al. 2017 の公開データ，CC BY 4.0，から作図）．被験者ごとの平均曲線を体重で割り，Stance 相を 0〜100% に揃えて，28名の平均と標準偏差を求めた．
 - 鉛直成分は山が1つで，最大値は体重の 2.63 ± 0.18 倍．重心が最も低いときに，床反力の鉛直成分が最大になる（教科書 3.2.2）．
 - 前後成分は，前半が負（制動），後半が正（推進）．
-- 赤線は，2章で定式化する SLIP モデルの床反力である．速度と接地時間をヒトのデータに合わせてある（パラメタの決め方は 2.4節）．
 
 **③ 脚は，1本のバネのように働く．**
 
@@ -58,11 +49,47 @@ $$
 - $l$ は脚の長さ（足先から重心まで）， $l_0$ は縮んでいないときの長さ， $k$ は脚全体を1本のバネと見たときのバネ定数（脚剛性）．
 - 注意：これは，力と長さの関係がバネに似ているという意味である．実際の脚が，理想的なバネのようにエネルギーを蓄えて返しているとは限らない（教科書 3.1.3）．
 
+## 1.2 SLIP モデルとその概要
+
 ①〜③を満たす最も単純な力学モデルが，質点と質量のないバネ1本からなる **SLIP モデル**（Spring-Loaded Inverted Pendulum，バネ付き倒立振子）である．spring-mass model とも呼ぶ（Blickhan 1989；McMahon & Cheng 1990）．
+
+<img src="figures/fig03-06_slip_overview.png" alt="ヒトの走行と SLIP モデル" width="45%">
+
+SLIP モデルの1周期の運動は，次の図のようになる．
 
 ![SLIP モデルの運動](figures/fig03-06_slip_motion.png)
 
-## 1.2 テンプレートとアンカー
+身体全体を重心の位置にある1つの質点に，支持脚を1本のバネに置き換える．腕も胴体も関節も筋もない．脚を動かす規則は「空中では，脚をいつも同じ角度に構える」だけである．
+
+**① アクチュエータも制御もないのに，走り続ける．**
+
+- モータで地面を蹴ることも，センサで状態を測ることもしない．それでも，適切な初期高さと初期速度を与えれば，走行に似た周期的な運動（毎歩同じ運動の繰り返し）を続ける．
+- 脚が縮むときにバネに蓄えたエネルギーを，伸びるときに返す．摩擦も損失もないので，エネルギーは保存する（2.2節）．
+
+**② 外乱を受けても，元の周期運動に戻る．**
+
+- 頂点の高さが周期運動からずれても，数歩で元の周期運動に戻る（下の左のアニメーション）．脚の角度を状態に合わせて変えるような制御は，何もしていない．制御なしに，身体の力学的な性質だけで安定になっている．これを**自己安定性**と呼ぶ（4.4節）．
+- 損失のない（エネルギーが保存する）系で，ずれが減っていくのは，直感に反する（Geyer et al. 2005）．振り子のようにエネルギーが保存する系では，ずれは普通，減りも増えもせずに残る．
+- ただし，ずれが大きすぎると転ぶ（下の右）．どこまでのずれなら戻るかにも，はっきりした境界がある（4.3節）．
+
+| 頂点の高さを 1.40 から始める（周期運動は 0.985） | 頂点の高さを 1.50 から始める |
+|---|---|
+| ![周期運動に戻る](figures/fig03-06_anim_recover.gif) | ![転ぶ](figures/fig03-06_anim_fall.gif) |
+| 頂点の高さ（下のグラフ）が，1歩ごとに緑の破線（安定な周期運動）に近づく | 頂点の高さが1歩ごとに上がり，赤の点線（不安定な周期運動）から離れていく．やがて後ろ向きに跳ね返され，地面に落ちる |
+
+（演習1で作るシミュレータと同じ計算．条件は 2.4節の (b)，(c)：接地角 $\gamma_0 = 0.54$ で，エネルギーは同じ．）
+
+**③ 重心の動きと床反力が，ヒトの走行と一致する．**
+
+- 重心は Stance 相の前半に下がり，中央で最も低くなり，後半に上がる（上の1周期の図．1.1節の①と同じ）．
+- 床反力の時間パターンも，ヒトの測定とよく一致する（下図の赤線）．SLIP モデルのパラメタは，平均速度，1歩の時間，Stance 相の時間の3つだけをヒトに合わせて決めた．床反力の波形そのものには合わせていない（決め方は 2.4節）．
+
+![ヒトの床反力と SLIP モデルの床反力](figures/fig03-06_grf.png)
+
+- 鉛直成分の最大値は，ヒトが体重の 2.62 倍，SLIP モデルが 2.44 倍．前後成分も，前半に制動，後半に推進という形がそろう．
+- 質点とバネ1本だけで，ヒトの走行の力学的な特徴が再現される．
+
+## 1.3 テンプレートとアンカー
 
 SLIP モデルは，関節も筋もない．このような単純なモデルの位置づけを，Full & Koditschek (1999) は2つの言葉で整理した．
 
@@ -77,39 +104,46 @@ SLIP モデルは，関節も筋もない．このような単純なモデルの
 - 例：Raibert の四脚ロボットと，足首・膝・股関節を持つ1脚のモデルは，形がまったく違うが，どちらも SLIP というテンプレートのアンカーになりうる（Full & Koditschek 1999）．
 - 第1・2回の言葉でいえば，テンプレートは，身体と環境の相互作用から生まれる運動のうち，本質的な部分を取り出したものである．
 
-## 1.3 SLIP で表される運動
+## 1.4 SLIP モデルで何を説明できるか
 
-**動物**
+**動物：脚が2本でも6本でも，弾む運動は同じ1本脚のモデルで表せる**
 
-- Blickhan & Full (1993) は，ゴキブリ，カニ，イヌ，鳥（ウズラなど），ヒト，カンガルーなどのトロット，走行，ホッピングの測定値を，1本のバネ脚と質点のモデル（virtual monopode）で整理した．
-- 同時に地面を押す脚の組を，1本の仮想的な脚（virtual leg）と見る．1組の脚の数は，ヒトが1本，イヌが2本，ゴキブリが3本，カニが4本である．
-- 体重と脚長で無次元化した脚剛性（2.3節の $\tilde k$ に当たる．脚1本あたり）は，5.6〜14.6 の範囲に収まる．平均は，トロット 7.8，走行 9.8，ホッピング 11.1．無次元量で比べると，運動の違いは歩容と脚の数で決まり，体重にはよらない．
-- ヒト，イヌ，トカゲ，カニ，ゴキブリ，ムカデで，重心は Stance 相の中央で最も低くなる（Full & Koditschek 1999）．
+Blickhan & Full (1993) の結論は次の2つである．
+
+1. ゴキブリ，カニ，イヌ，鳥（ウズラなど），ヒト，カンガルーの走行，トロット，ホッピングは，大きさも脚の数もまったく違うのに，どれも1本のバネ脚と質点のモデル（virtual monopode）で表せる．
+2. しかも，無次元化した脚の硬さは，どの動物でもほぼ同じ範囲（5.6〜14.6）に収まる．運動の違いを決めるのは歩容と脚の数で，体の大きさではない．
+
+- 脚が複数ある動物では，同時に地面を押す脚の組を，1本の仮想的な脚（virtual leg）と見る．1組の脚の数は，ヒトが1本，イヌ（トロット）が2本，ゴキブリが3本，カニが4本である．
+- 無次元化した脚の硬さは，2.3節の $\tilde k = kl_0/(mg)$ （脚1本あたり）．平均は，トロット 7.8，走行 9.8，ホッピング 11.1．
+- 重心が Stance 相の中央で最も低くなること（1.1節の①）も，ヒト，イヌ，トカゲ，カニ，ゴキブリ，ムカデに共通する（Full & Koditschek 1999）．
 - 当てはまらない運動：歩行と，ギャロップ（胴体の運動と脚の運動の相互作用が要る）は，Blickhan & Full (1993) の比較から除かれている．
 
-**SLIP を拡張したモデル**
+**SLIP を拡張したモデル：脚を増やすと，ほかの歩容も現れる**
 
-- 質点にバネ脚を2本付けたモデルは，走行に加えて歩行の床反力（山が2つ）も再現する（Geyer et al. 2006）．
-- 剛体の胴体にバネ脚を4本付けたモデルに，接地角の左右差を入れると，安定なギャロップが現れる（Tanase et al. 2015）．
+- 歩行：質点にバネ脚を2本付けたモデルは，走行に加えて歩行の床反力（山が2つ）も再現する（Geyer et al. 2006）．
+- スキップ：2本のバネ脚の接地角を左右で変えると，スキップになる（Minetti 1998）．ヒトの実験から決めたパラメタで調べると，このモデルのスキップは，その場で跳ぶ速さから，ヒトに換算して約 4.2 m/s の走る速さまで，広い範囲で安定である（Andrada et al. 2016）．スキップは，子どものほか，一部の鳥，キツネザル，トカゲが日常的に使う．低重力の月面では，ヒトにとっても走るよりスキップが適しているという研究もある（Pavei et al. 2015）．
+- ギャロップ：剛体の胴体にバネ脚を4本付けたモデルに，接地角の左右差を入れると，安定なギャロップが現れる（Tanase et al. 2015）．
+- どれも，SLIP モデルと同じく，脚を空中で決まった角度に構えるだけで，安定な周期運動になる．
 
-**ロボット**
+## 1.5 ロボット制御への応用例
 
-<table>
-<tr>
-<td width="30%"><a href="https://www.youtube.com/watch?v=XFXj81mvInc"><img src="https://img.youtube.com/vi/XFXj81mvInc/mqdefault.jpg" width="200" alt="MIT Leg Lab のロボット"></a></td>
-<td width="30%"><a href="https://www.youtube.com/watch?v=ISznqY3kESI"><img src="https://img.youtube.com/vi/ISznqY3kESI/mqdefault.jpg" width="200" alt="RHex"></a></td>
-<td width="30%"><a href="https://www.youtube.com/watch?v=dl7KUUVHC-M"><img src="https://img.youtube.com/vi/dl7KUUVHC-M/mqdefault.jpg" width="200" alt="ATRIAS"></a></td>
-</tr>
-<tr>
-<td><b>Raibert のホッピングロボット</b>（Raibert 1986）<br>空気バネの脚1本で跳ねる．跳ぶ高さ，前進速度，胴体の姿勢を別々に制御する</td>
-<td><b>RHex</b>（Saranli et al. 2001）<br>柔らかい脚6本を，3本ずつ交互に回す．モータは各脚の付け根に1つ．地形を測らず，決まった周期で回すだけで不整地を走る</td>
-<td><b>ATRIAS</b>（Hubicki et al. 2016）<br>SLIP モデルと同じ運動をするように，身体を設計した二脚（第1・2回で紹介）</td>
-</tr>
-</table>
+|                                                                                                                           |                                                                                                              |                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| [![MIT Leg Lab のロボット](https://img.youtube.com/vi/XFXj81mvInc/mqdefault.jpg)](https://www.youtube.com/watch?v=XFXj81mvInc) | [![RHex](https://img.youtube.com/vi/ISznqY3kESI/mqdefault.jpg)](https://www.youtube.com/watch?v=ISznqY3kESI) | [![ATRIAS](https://img.youtube.com/vi/dl7KUUVHC-M/mqdefault.jpg)](https://www.youtube.com/watch?v=dl7KUUVHC-M) |
+| **Raibert のホッピングロボット**（Raibert 1986） 空気バネの脚1本で跳ねる．跳ぶ高さ，前進速度，胴体の姿勢を別々に制御する                                                 | **RHex**（Saranli et al. 2001） 柔らかい脚6本を，3本ずつ交互に回す．モータは各脚の付け根に1つ．地形を測らず，決まった周期で回すだけで不整地を走る                     | **ATRIAS**（Hubicki et al. 2016） SLIP モデルと同じ運動をするように，身体を設計した二脚（第1・2回で紹介）                                        |
 
-- Owaki et al. (2010) は，脚と股関節にバネを持つ，モータのない二脚の機構を作った．坂（傾斜 0.22 rad）を，約 0.83 m/s で36歩走る．
+どのロボットも，脚をバネとして使い，身体を弾ませて走る．SLIP モデルは，こうしたロボットの設計と制御の出発点（テンプレート．1.3節）になっている．
 
-**Raibert の制御則**
+**最近の例：強化学習の手本としての SLIP モデル**
+
+最近の脚ロボットは，制御則をシミュレーションの中で強化学習によって獲得させることが多い．全身に多くの関節を持つロボットに，SLIP モデルのように弾んで走らせるため，SLIP モデルを学習の手本や報酬に使う研究がある．
+
+[![Cassie の学習（Green et al. 2021）](https://img.youtube.com/vi/80oJeaAd8CE/mqdefault.jpg)](https://www.youtube.com/watch?v=80oJeaAd8CE)
+
+- **Cassie**（Green et al. 2021，上の動画）：二脚ロボット．脚に伸縮のアクチュエータを付けた2本脚の SLIP モデルで，0〜2 m/s の周期的な歩容を最適化し，速度ごとに並べておく．報酬の7割を，ロボットの重心の速度と足先の位置を，この SLIP モデルの運動に合わせることに当てて学習した．実機の Cassie は，SLIP モデルと同じように脚の長さを変えて弾む歩行をした（最大 1.2 m/s）．SLIP モデルがテンプレート，Cassie がアンカーという関係（1.3節）を，学習で作った例である．
+- **Walk These Ways**（Margolis & Agrawal 2022，[動画とコード](https://gmargo11.github.io/walk-these-ways/)）：四脚ロボット Unitree Go1．1つの方策で，プロンク（4本同時），トロット，バウンド，ペースを切り替えて走る．報酬の1項で，足を着く位置の目標を Raibert の規則（下の余談．胴体の速度と Stance 相の時間から足の位置を決める）で計算し，そこからのずれに罰を与えている．SLIP 型のホッピングロボットのために作られた規則が，学習の報酬の中で今も使われている例である．コードが公開されており，四脚の強化学習で広く使われている．
+
+### 余談：Raibert の制御則
 
 Raibert のホッピングロボットは，バネ脚1本と胴体からなる．制御は，互いにほぼ独立な3つの部分に分かれる（Raibert et al. 1984；Raibert 1986）．
 
@@ -146,11 +180,11 @@ SLIP モデルとの対応：
 - SLIP モデルでは， $x_f = l_0\sin\gamma_0$．接地角 $\gamma_0$ を一定にすることは， $x_f$ を一定にすることである．Raibert の①のように速度を測って $x_f$ を変えることを，しない．
 - SLIP モデルには胴体も損失もないので，②と③は要らない．
 
-## 1.4 この単元の問い
+## 1.6 この単元の問い
 
-SLIP モデルには，筋も神経もない．脚を動かす規則は「空中では，脚をいつも同じ角度に構える」だけである．Raibert のロボットのように，速度を測って足の位置を変えることもしない．
+1.2節で見たように，SLIP モデルは，ずれても元の周期運動に戻る．しかし，このモデルには筋も神経もない．Raibert のロボットのように，速度を測って足の位置を変えることもしない．エネルギーの出入りもない．
 
-> **問い**：このモデルは，走り続けられるか．頂点の高さがずれたとき，元の走りに戻るか．
+> **問い**：なぜ，制御なしでずれが戻るのか．どの範囲のずれなら戻り，どこから転ぶのか．それを，どうやって確かめればよいか．
 
 - 2章：モデルを式にして，シミュレータを作る（演習1 第1部）．
 - 3章：周期運動とその安定性を調べる道具（ポアンカレ写像）を用意する．
@@ -280,7 +314,7 @@ Flight 相は $\tilde x'' = 0$， $\tilde y'' = -1$．接地の条件は $\tilde
 - 式に残るパラメタは， $\tilde k$ と $\gamma_0$ の2つだけである． $m$， $k$， $l_0$， $g$ が違っても， $\tilde k$ と $\gamma_0$ が同じなら，運動は相似になる．
 - 運動の大きさは，無次元のエネルギー $\tilde E = E/(mgl_0)$ で指定する．
 - $\tilde k$， $\tilde E$ の定義は，Geyer et al. (2005) と同じである． $\tilde k$ は，体重と同じ力で脚の長さの何分の1縮むかの逆数である（ $\tilde k = 20$ なら，体重の力で $l_0$ の 1/20 縮む）．
-- 1.3節の「ゴキブリからヒトまで同じモデルで整理できる」は，無次元量で比べた結果である．速さは，フルード数 $\mathrm{Fr} = v^2/(g l_0)$ で比べる．
+- 1.4節の「ゴキブリからヒトまで同じモデルで整理できる」は，無次元量で比べた結果である．速さは，フルード数 $\mathrm{Fr} = v^2/(g l_0)$ で比べる．
 
 この単元で使う値：
 
@@ -288,7 +322,7 @@ Flight 相は $\tilde x'' = 0$， $\tilde y'' = -1$．接地の条件は $\tilde
 |---|---|---|---|---|---|
 | この単元（演習1） | 1 | 200 | 1 | 9.8 | 20.4 |
 | Seyfarth et al. (2002)：ヒトの走行 | 80 kg | 20 kN/m | 1 m | 9.81 m/s² | 25.5 |
-| 1.1節の床反力の図：ヒトのデータ（4.5 m/s）に合わせた値（2.4節） | 69.6 kg | 9.55 kN/m | 1 m | 9.81 m/s² | 14.0 |
+| 1.2節の床反力の図：ヒトのデータ（4.5 m/s）に合わせた値（2.4節） | 69.6 kg | 9.55 kN/m | 1 m | 9.81 m/s² | 14.0 |
 
 ## 2.4 運動パターンと失敗の定義
 
@@ -318,7 +352,7 @@ $$
 
 **失敗の定義**：質点が地面に達したとき（ $y \le 0$）を失敗（転倒）とし，計算を止める．Seyfarth et al. (2002) も，質点が地面（ $y = 0$）に落ちたときに計算を止めている．
 
-**床反力：ヒトとの比較**（1.1節の図の赤線）
+**床反力：ヒトとの比較**（1.2節の図の赤線）
 
 赤線は，SLIP モデルの走行の周期運動（毎歩同じ運動を繰り返す解）での床反力である．パラメタは，次のようにヒトのデータに合わせた．
 
@@ -355,7 +389,7 @@ $$
 | (1) | Flight 相だけを解く．放物運動の解析解と比べる | 2.2 |
 | (2) | Stance 相だけを解く．エネルギーが保存することを確かめる | 2.2 |
 | (3) | 相の切り替えを入れて，シミュレータを完成させる．その場ジャンプと走行を再現する | 2.2，2.4 |
-| (4) | 床反力を描く | 1.1，2.4 |
+| (4) | 床反力を描く | 1.2，2.4 |
 | (5) | エネルギーを変えずに頂点高さを変えて，走り続けるか失敗するかを調べる | 2.4 |
 | 発展A（任意） | 切り替えを含むシミュレーションの精度を調べる．エネルギーの誤差が $\Delta t^4$ 程度かどうかを確かめ，原因を調べて，解決策を実装する | 3.3 |
 
@@ -739,6 +773,9 @@ $$
 **SLIP を拡張したモデル**
 
 - H. Geyer, A. Seyfarth, R. Blickhan, "Compliant leg behaviour explains basic dynamics of walking and running," *Proceedings of the Royal Society B* **273**, 2861–2867 (2006). https://doi.org/10.1098/rspb.2006.3637
+- A. E. Minetti, "The biomechanics of skipping gaits: a third locomotion paradigm?" *Proceedings of the Royal Society B* **265**, 1227–1233 (1998). https://doi.org/10.1098/rspb.1998.0424
+- G. Pavei, C. M. Biancardi, A. E. Minetti, "Skipping vs. running as the bipedal gait of choice in hypogravity," *Journal of Applied Physiology* **119**, 93–100 (2015). https://doi.org/10.1152/japplphysiol.01021.2014
+- E. Andrada, R. Müller, R. Blickhan, "Stability in skipping gaits," *Royal Society Open Science* **3**, 160602 (2016). https://doi.org/10.1098/rsos.160602
 - M. Tanase, Y. Ambe, S. Aoi, F. Matsuno, "A galloping quadruped model using left–right asymmetry in touchdown angles," *Journal of Biomechanics* **48**, 3383–3389 (2015). https://doi.org/10.1016/j.jbiomech.2015.06.003
 
 **ロボット**
@@ -746,12 +783,13 @@ $$
 - M. H. Raibert, H. B. Brown, Jr., M. Chepponis, "Experiments in balance with a 3D one-legged hopping machine," *International Journal of Robotics Research* **3**(2), 75–92 (1984)．同じ内容が，報告書 M. H. Raibert et al., *Dynamically Stable Legged Locomotion: Progress Report October 1982 – October 1983*, Carnegie-Mellon University (1983) の2章にある．
 - M. H. Raibert, *Legged Robots That Balance*, MIT Press (1986).
 - U. Saranli, M. Buehler, D. E. Koditschek, "RHex: a simple and highly mobile hexapod robot," *International Journal of Robotics Research* **20**, 616–631 (2001).
-- D. Owaki, M. Koyama, S. Yamaguchi, S. Kubo, A. Ishiguro, "A two-dimensional passive dynamic running biped with knees," *Proc. IEEE International Conference on Robotics and Automation (ICRA)* (2010). https://doi.org/10.1109/ROBOT.2010.5509166
 - C. Hubicki et al., "ATRIAS: Design and validation of a tether-free 3D-capable spring-mass bipedal robot," *International Journal of Robotics Research* **35**, 1497–1521 (2016).
+- K. Green, Y. Godse, J. Dao, R. L. Hatton, A. Fern, J. Hurst, "Learning spring mass locomotion: Guiding policies with a reduced-order model," *IEEE Robotics and Automation Letters* **6** (2021). https://doi.org/10.1109/LRA.2021.3066833 ．動画：https://www.youtube.com/watch?v=80oJeaAd8CE
+- G. B. Margolis, P. Agrawal, "Walk these ways: Tuning robot control for generalization with multiplicity of behavior," *Proceedings of the 6th Conference on Robot Learning (CoRL)*, PMLR **205** (2023). https://proceedings.mlr.press/v205/margolis23a.html ．動画とコード：https://gmargo11.github.io/walk-these-ways/
 
 **データ**
 
-- R. K. Fukuchi, C. A. Fukuchi, M. Duarte, "A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics," *PeerJ* **5**, e3298 (2017). https://doi.org/10.7717/peerj.3298 ．データ：https://doi.org/10.6084/m9.figshare.4543435 （CC BY 4.0）．1.1節の床反力の図は，このデータの処理済みファイル（`RBDS001processed.txt`〜`RBDS028processed.txt`）の右脚，4.5 m/s の床反力から作った．
+- R. K. Fukuchi, C. A. Fukuchi, M. Duarte, "A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics," *PeerJ* **5**, e3298 (2017). https://doi.org/10.7717/peerj.3298 ．データ：https://doi.org/10.6084/m9.figshare.4543435 （CC BY 4.0）．1.1節と 1.2節の床反力の図は，このデータの処理済みファイル（`RBDS001processed.txt`〜`RBDS028processed.txt`）の右脚，4.5 m/s の床反力から作った．
 
 **力学系**
 
